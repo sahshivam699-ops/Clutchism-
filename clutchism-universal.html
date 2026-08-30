@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#050505" />
+<meta name="description" content="THE CLUTCHISM — Volume I: The God Who Rebuilds. An interactive cinematic manga mythology." />
+<title>THE CLUTCHISM — The God Who Rebuilds</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-void: #050505; --bg-charcoal: #0e0e0e; --text-primary: #f0ebe3; --text-muted: #a09a90; --text-dim: #6b665c;
+  --gold: #c9a227; --gold-light: #e8d48b; --gold-dim: #8a7020; --crimson: #8b1a1a; --midnight: #0a1628;
+  --font-serif: 'Cormorant Garamond', Georgia, serif; --font-display: 'Cinzel', serif; --font-sans: 'Inter', system-ui, sans-serif;
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1); --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--bg-void); }
+body { font-family: var(--font-sans); background: var(--bg-void); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body.reduced-motion * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+#root { min-height: 100vh; min-height: 100dvh; }
+::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: var(--bg-void); } ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+.gold { color: var(--gold); } .muted { color: var(--text-muted); }
+.rebirth-sigil { color: var(--gold); transition: filter 0.4s, transform 0.4s; }
+.rebirth-sigil.glowing { filter: drop-shadow(0 0 12px rgba(201,162,39,0.6)) drop-shadow(0 0 24px rgba(201,162,39,0.3)); }
+.rebirth-sigil.animated .sigil-ring { animation: rotate-slow 40s linear infinite; transform-origin: 50% 50%; }
+.rebirth-sigil.animated .sigil-flame { animation: flame-pulse 3s ease-in-out infinite; transform-origin: 50% 70%; }
+@keyframes rotate-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes flame-pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.08); opacity: 0.85; } }
+.landing { position: fixed; inset: 0; z-index: 100; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.landing-content { position: relative; z-index: 2; text-align: center; padding: 2rem; max-width: 90vw; }
+.landing-text { font-family: var(--font-serif); font-size: clamp(1.1rem, 3.5vw, 1.6rem); font-weight: 300; letter-spacing: 0.25em; color: var(--text-muted); opacity: 0; transform: translateY(12px); transition: opacity 1.4s var(--ease-cinematic), transform 1.4s var(--ease-cinematic); }
+.landing-text.visible { opacity: 1; transform: translateY(0); }
+.landing-title { font-family: var(--font-display); font-size: clamp(2.2rem, 8vw, 4.5rem); font-weight: 500; letter-spacing: 0.18em; color: var(--text-primary); margin: 1.5rem 0 0.4rem; opacity: 0; transform: translateY(20px); transition: opacity 1.6s var(--ease-cinematic) 0.2s, transform 1.6s var(--ease-cinematic) 0.2s; }
+.landing-title.visible { opacity: 1; transform: translateY(0); }
+.landing-subtitle { font-family: var(--font-serif); font-size: clamp(0.85rem, 2.5vw, 1.15rem); letter-spacing: 0.35em; color: var(--gold); opacity: 0; transition: opacity 1.4s var(--ease-cinematic) 0.5s; }
+.landing-subtitle.visible { opacity: 1; }
+.enter-btn { margin-top: 3rem; padding: 0.9rem 2.4rem; font-family: var(--font-display); font-size: 0.75rem; letter-spacing: 0.3em; color: var(--gold); background: transparent; border: 1px solid rgba(201,162,39,0.45); cursor: pointer; opacity: 0; transform: translateY(16px); transition: all 0.6s var(--ease-soft), opacity 1.2s var(--ease-cinematic) 0.9s, transform 1.2s var(--ease-cinematic) 0.9s; }
+.enter-btn.visible { opacity: 1; transform: translateY(0); }
+.enter-btn:hover { background: rgba(201,162,39,0.08); border-color: var(--gold); box-shadow: 0 0 30px rgba(201,162,39,0.15); }
+.app-shell { min-height: 100vh; min-height: 100dvh; background: var(--bg-void); position: relative; }
+.main-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; background: linear-gradient(to bottom, rgba(5,5,5,0.92), transparent); opacity: 0; transform: translateY(-10px); transition: opacity 0.4s, transform 0.4s; pointer-events: none; }
+.main-nav.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.nav-logo { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--gold); background: none; border: none; cursor: pointer; }
+.nav-links { display: flex; gap: 0.25rem; flex-wrap: wrap; justify-content: flex-end; }
+.nav-link { font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); background: none; border: none; padding: 0.4rem 0.55rem; cursor: pointer; transition: color 0.25s; }
+.nav-link:hover, .nav-link.active { color: var(--gold); }
+.progress-bar { position: fixed; top: 0; left: 0; height: 2px; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); z-index: 60; transition: width 0.3s var(--ease-soft); }
+.manga-reader { padding-top: 3.5rem; padding-bottom: 6rem; max-width: 720px; margin: 0 auto; }
+.manga-page { min-height: 70vh; min-height: 70dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2.5rem 1.25rem; position: relative; opacity: 0; transform: translateY(30px); transition: opacity 0.8s var(--ease-cinematic), transform 0.8s var(--ease-cinematic); }
+.manga-page.in-view { opacity: 1; transform: translateY(0); }
+.page-number { position: absolute; top: 1rem; right: 1.25rem; font-size: 0.65rem; letter-spacing: 0.15em; color: var(--text-dim); }
+.chapter-label { font-family: var(--font-display); font-size: 0.6rem; letter-spacing: 0.25em; color: var(--gold-dim); margin-bottom: 1.5rem; text-align: center; }
+.narration-box { font-family: var(--font-serif); font-size: clamp(1.15rem, 3.8vw, 1.55rem); font-weight: 400; line-height: 1.7; text-align: center; color: var(--text-primary); max-width: 28em; margin: 0 auto; }
+.dialogue-block { width: 100%; max-width: 420px; margin: 0.75rem 0; }
+.dialogue-block.left { align-self: flex-start; } .dialogue-block.right { align-self: flex-end; }
+.speaker { font-family: var(--font-display); font-size: 0.6rem; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 0.35rem; }
+.speech-bubble { font-family: var(--font-serif); font-size: clamp(1rem, 3.2vw, 1.25rem); line-height: 1.55; padding: 0.9rem 1.2rem; background: rgba(18,18,18,0.85); border: 1px solid rgba(201,162,39,0.2); border-radius: 2px; color: var(--text-primary); }
+.page-title { font-family: var(--font-display); font-size: clamp(1.6rem, 6vw, 2.8rem); font-weight: 500; letter-spacing: 0.12em; text-align: center; color: var(--text-primary); margin-bottom: 0.5rem; }
+.page-subtitle { font-family: var(--font-serif); font-size: clamp(0.9rem, 2.8vw, 1.2rem); letter-spacing: 0.2em; color: var(--gold); text-align: center; }
+.bg-void, .bg-collapse, .bg-void-fall, .bg-mirror-selves, .bg-archetypes, .bg-void-voice, .bg-philosophy, .bg-return-mortal, .bg-final-write, .bg-fade-black { background: #000; }
+.bg-cosmic-sky { background: radial-gradient(ellipse at 50% 30%, #0a1628 0%, #050505 60%); }
+.bg-empires { background: linear-gradient(180deg, #0e0e0e 0%, #1a0a0a 50%, #050505 100%); }
+.bg-broken-stairs { background: radial-gradient(circle at 50% 60%, #12121a 0%, #000 70%); }
+.bg-human-room-intro, .bg-cluttered-room, .bg-desk-return { background: linear-gradient(180deg, #121212 0%, #0a0a0a 100%); }
+.bg-eyes-closeup, .bg-eyes-final { background: radial-gradient(circle at center, #1a1210 0%, #050505 70%); }
+.bg-possibilities, .bg-vanishing { background: radial-gradient(ellipse at center, #0e1520 0%, #050505 65%); }
+.bg-manuscript, .bg-sigil-glow, .bg-manuscript-text { background: radial-gradient(circle at 50% 40%, #1a1510 0%, #050505 70%); }
+.bg-big-bang, .bg-sigil-behind, .bg-transformation, .bg-blade-appear, .bg-ascension { background: radial-gradient(ellipse at center, #1a1408 0%, #050505 60%); }
+.bg-celestial-realm, .bg-celestial-city, .bg-gods-assembly, .bg-gods-react, .bg-realm-react { background: radial-gradient(ellipse at 50% 20%, #0c1a2e 0%, #05080f 50%, #050505 100%); }
+.bg-library-open, .bg-infinite-books, .bg-book-titles, .bg-blank-book { background: radial-gradient(circle at 50% 30%, #15120e 0%, #080605 70%); }
+.bg-desaturate, .bg-null-intro, .bg-dreams-fade, .bg-library-drain, .bg-null-realm, .bg-abandoned-dreams, .bg-null-confront, .bg-null-giant, .bg-scale-contrast { background: linear-gradient(180deg, #0a0a0a 0%, #0e0e0e 50%, #050505 100%); }
+.bg-sigil-activate, .bg-rebuild-start, .bg-realm-transform, .bg-blade-raised, .bg-cut-finality, .bg-fracture, .bg-galaxies-birth, .bg-realm-restored { background: radial-gradient(ellipse at center, #1a1208 0%, #0a0805 60%); }
+.atmosphere { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.atmosphere::before { content: ''; position: absolute; width: 200%; height: 200%; top: -50%; left: -50%; background: radial-gradient(circle at 30% 40%, rgba(201,162,39,0.03) 0%, transparent 40%), radial-gradient(circle at 70% 60%, rgba(10,22,40,0.15) 0%, transparent 45%); animation: drift 60s linear infinite; }
+@keyframes drift { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.visual-panel { width: 100%; max-width: 480px; aspect-ratio: 16/10; margin: 1.5rem auto; border: 1px solid rgba(201,162,39,0.15); background: rgba(10,10,10,0.6); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.visual-panel.tall { aspect-ratio: 3/4; max-width: 320px; }
+.visual-panel.focus { aspect-ratio: 1; max-width: 280px; border-radius: 50%; border-color: rgba(201,162,39,0.3); }
+.character-silhouette { width: 120px; height: 200px; position: relative; }
+.character-silhouette::before { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 70px; height: 140px; background: linear-gradient(180deg, #1a1a1a 0%, #0e0e0e 100%); border-radius: 35px 35px 8px 8px; box-shadow: inset 0 0 20px rgba(201,162,39,0.08); }
+.character-silhouette::after { content: ''; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 42px; height: 50px; background: #1a1a1a; border-radius: 50% 50% 45% 45%; box-shadow: 0 0 15px rgba(201,162,39,0.1); }
+.character-coat { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); width: 90px; height: 100px; background: linear-gradient(180deg, transparent 0%, rgba(20,18,15,0.9) 30%); border-radius: 0 0 20px 20px; clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%); }
+.clutchblade { width: 12px; height: 160px; background: linear-gradient(180deg, #c0c0c0 0%, #4a4a4a 30%, #1a1a1a 100%); position: relative; margin: 0 auto; border-radius: 1px; }
+.clutchblade::before { content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 40px; height: 14px; background: linear-gradient(90deg, #2a2a2a, #c9a227, #2a2a2a); border-radius: 2px; }
+.clutchblade::after { content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); width: 18px; height: 18px; border: 1.5px solid var(--gold); border-radius: 50%; }
+.section-page { min-height: 100vh; min-height: 100dvh; padding: 5rem 1.25rem 4rem; max-width: 900px; margin: 0 auto; }
+.section-title { font-family: var(--font-display); font-size: clamp(1.4rem, 5vw, 2.2rem); letter-spacing: 0.15em; text-align: center; margin-bottom: 0.5rem; color: var(--text-primary); }
+.section-desc { font-family: var(--font-serif); font-size: 1.05rem; text-align: center; color: var(--text-muted); margin-bottom: 3rem; max-width: 32em; margin-left: auto; margin-right: auto; }
+.laws-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+.law-card { padding: 1.75rem 1.5rem; border: 1px solid rgba(201,162,39,0.18); background: rgba(14,14,14,0.7); cursor: pointer; transition: border-color 0.35s, background 0.35s, transform 0.35s; position: relative; overflow: hidden; }
+.law-card:hover, .law-card.active { border-color: rgba(201,162,39,0.5); background: rgba(20,18,12,0.85); transform: translateY(-2px); }
+.law-roman { font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 0.4rem; }
+.law-title { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 0.12em; margin-bottom: 0.3rem; }
+.law-short { font-family: var(--font-serif); font-size: 1rem; color: var(--text-muted); font-style: italic; }
+.law-explanation { margin-top: 1rem; font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.65; color: var(--text-primary); max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.5s var(--ease-cinematic), opacity 0.4s, margin 0.4s; }
+.law-card.active .law-explanation { max-height: 300px; opacity: 1; }
+.codex-list { display: flex; flex-direction: column; gap: 1rem; }
+.codex-entry { border: 1px solid rgba(201,162,39,0.12); background: rgba(12,12,12,0.8); overflow: hidden; }
+.codex-header { width: 100%; padding: 1.1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; background: none; border: none; color: inherit; cursor: pointer; text-align: left; }
+.codex-header-title { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.12em; }
+.codex-category { font-size: 0.6rem; letter-spacing: 0.15em; color: var(--gold-dim); text-transform: uppercase; }
+.codex-body { max-height: 0; overflow: hidden; transition: max-height 0.5s var(--ease-cinematic); padding: 0 1.25rem; }
+.codex-entry.open .codex-body { max-height: 500px; padding-bottom: 1.25rem; }
+.codex-desc { font-family: var(--font-serif); font-size: 1.05rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+.codex-details { list-style: none; }
+.codex-details li { font-family: var(--font-serif); font-size: 0.95rem; color: var(--text-primary); padding: 0.35rem 0; padding-left: 1rem; position: relative; }
+.codex-details li::before { content: '◆'; position: absolute; left: 0; font-size: 0.45rem; color: var(--gold); top: 0.7rem; }
+.chapter-cards { display: flex; flex-direction: column; gap: 1.25rem; }
+.chapter-card { padding: 1.5rem; border: 1px solid rgba(201,162,39,0.15); background: rgba(12,12,12,0.7); cursor: pointer; transition: border-color 0.3s, background 0.3s; }
+.chapter-card:hover { border-color: rgba(201,162,39,0.4); background: rgba(18,16,12,0.85); }
+.chapter-num { font-family: var(--font-display); font-size: 0.65rem; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 0.4rem; }
+.chapter-name { font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+.chapter-summary { font-family: var(--font-serif); font-size: 0.95rem; color: var(--text-muted); }
+.settings-group { margin-bottom: 2rem; }
+.settings-label { font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.15em; color: var(--gold); margin-bottom: 0.75rem; display: block; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.toggle-label { font-family: var(--font-serif); font-size: 1.05rem; }
+.toggle-btn { width: 48px; height: 26px; border-radius: 13px; background: #222; border: 1px solid #333; position: relative; cursor: pointer; transition: background 0.25s; }
+.toggle-btn.on { background: rgba(201,162,39,0.3); border-color: var(--gold-dim); }
+.toggle-btn::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #888; transition: transform 0.25s, background 0.25s; }
+.toggle-btn.on::after { transform: translateX(22px); background: var(--gold); }
+.mobile-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: rgba(5,5,5,0.95); border-top: 1px solid rgba(201,162,39,0.12); padding: 0.5rem 0.25rem calc(0.5rem + env(safe-area-inset-bottom)); justify-content: space-around; }
+.mobile-nav-btn { font-family: var(--font-sans); font-size: 0.55rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); background: none; border: none; padding: 0.4rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+.mobile-nav-btn.active { color: var(--gold); }
+.secret-toast { position: fixed; bottom: 5rem; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(12,12,12,0.95); border: 1px solid var(--gold-dim); padding: 1rem 1.5rem; font-family: var(--font-serif); font-size: 0.95rem; color: var(--gold-light); z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.5s, transform 0.5s; max-width: 90vw; text-align: center; }
+.secret-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (max-width: 768px) { .main-nav .nav-links { display: none; } .mobile-nav { display: flex; } .manga-reader { padding-bottom: 5rem; } }
+@media (min-width: 769px) { .nav-links { gap: 0.5rem; } .nav-link { font-size: 0.7rem; padding: 0.45rem 0.7rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useCallback, useRef } = React;
+
+// ========== DATA ==========
+const mangaPages = [
+  { id: 1, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'narration', narration: ['Before there was a path…'], background: 'void' },
+  { id: 2, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'narration', narration: ['…there was a choice.'], background: 'cosmic-sky' },
+  { id: 3, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'cinematic', narration: ['Empires rise and disappear.'], background: 'empires' },
+  { id: 4, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'cinematic', narration: ['A broken staircase floating through space.'], background: 'broken-stairs' },
+  { id: 5, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'cinematic', narration: ['A boy. Ordinary. Unremarkable. Until the moment he refused the end.'], background: 'human-room-intro' },
+  { id: 6, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'full', narration: ['Books. Sketches. Unfinished ideas. Technology. Notes. Creative projects.'], background: 'cluttered-room' },
+  { id: 7, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'focus', narration: ['Too many dreams.'], background: 'eyes-closeup' },
+  { id: 8, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'cinematic', narration: ['Multiple possibilities appear around him.'], background: 'possibilities' },
+  { id: 9, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'cinematic', narration: ['He reaches toward them. They disappear.'], background: 'vanishing' },
+  { id: 10, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'cinematic', narration: ['A mysterious ancient manuscript appears.'], background: 'manuscript' },
+  { id: 11, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'cinematic', narration: ['The manuscript opens. The Rebirth Sigil glows.'], background: 'sigil-glow' },
+  { id: 12, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'title', title: 'YOU WERE NEVER MEANT TO MASTER ONE WORLD.', background: 'manuscript-text' },
+  { id: 13, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'cinematic', narration: ['The room collapses into darkness.'], background: 'collapse' },
+  { id: 14, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'cinematic', narration: ['He falls through a cosmic void.'], background: 'void-fall' },
+  { id: 15, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'cinematic', narration: ['Hundreds of possible versions of himself appear.'], background: 'mirror-selves' },
+  { id: 16, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'narration', narration: ['Creator. Strategist. Scholar. Artist. Entrepreneur. Traveler. Leader.'], background: 'archetypes' },
+  { id: 17, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'dialogue', dialogue: [{ speaker: 'VOICE', text: 'What do you seek?', side: 'left' }], background: 'void-voice' },
+  { id: 18, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'dialogue', dialogue: [{ speaker: 'CLUTCHY', text: 'Mastery.', side: 'right' }], background: 'void-voice' },
+  { id: 19, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'dialogue', dialogue: [{ speaker: 'VOICE', text: 'Of the world?', side: 'left' }], background: 'void-voice' },
+  { id: 20, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'dialogue', dialogue: [{ speaker: 'CLUTCHY', text: 'Of myself.', side: 'right' }], background: 'void-voice' },
+  { id: 21, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'cinematic', narration: ['The universe explodes into light.'], background: 'big-bang' },
+  { id: 22, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'cinematic', narration: ['The Rebirth Sigil appears behind him.'], background: 'sigil-behind' },
+  { id: 23, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'transformation', narration: ['His human clothes transform.'], background: 'transformation' },
+  { id: 24, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'cinematic', narration: ['The Clutchblade materializes.'], background: 'blade-appear' },
+  { id: 25, chapter: 1, chapterTitle: 'THE BOY WHO REFUSED THE END', type: 'title', title: 'CLUTCHY', subtitle: 'GOD OF CLUTCHISM', background: 'ascension' },
+  { id: 26, chapter: 2, chapterTitle: 'THE AXIS OF POSSIBILITY', type: 'cinematic', narration: ['A gigantic celestial realm. Mountains. Floating temples. Cosmic rivers. Golden bridges. Stars.'], background: 'celestial-realm' },
+  { id: 27, chapter: 2, chapterTitle: 'THE AXIS OF POSSIBILITY', type: 'cinematic', narration: ['Clutchy walks through the celestial city.'], background: 'celestial-city' },
+  { id: 28, chapter: 2, chapterTitle: 'THE AXIS OF POSSIBILITY', type: 'cinematic', narration: ['Divine beings of Knowledge. Creation. Strength. Strategy. Wealth. Time.'], background: 'gods-assembly' },
+  { id: 29, chapter: 2, chapterTitle: 'THE AXIS OF POSSIBILITY', type: 'dialogue', dialogue: [{ speaker: 'GODS', text: 'Who enters the Axis uninvited?', side: 'left' }], background: 'gods-assembly' },
+  { id: 30, chapter: 2, chapterTitle: 'THE AXIS OF POSSIBILITY', type: 'dialogue', dialogue: [{ speaker: 'GODS', text: 'What domain do you rule?', side: 'left' }], background: 'gods-assembly' },
+  { id: 31, chapter: 2, chapterTitle: 'THE AXIS OF POSSIBILITY', type: 'dialogue', dialogue: [{ speaker: 'CLUTCHY', text: 'Possibility.', side: 'right' }], background: 'gods-react' },
+  { id: 32, chapter: 2, chapterTitle: 'THE AXIS OF POSSIBILITY', type: 'cinematic', narration: ['Silence. The entire celestial realm reacts.'], background: 'realm-react' },
+  { id: 33, chapter: 2, chapterTitle: 'THE AXIS OF POSSIBILITY', type: 'cinematic', narration: ['The Library of Possibilities opens.'], background: 'library-open' },
+  { id: 34, chapter: 2, chapterTitle: 'THE AXIS OF POSSIBILITY', type: 'cinematic', narration: ['Infinite books appear.'], background: 'infinite-books' },
+  { id: 35, chapter: 2, chapterTitle: 'THE AXIS OF POSSIBILITY', type: 'narration', narration: ['Creation. Strategy. Knowledge. Wealth. Art. Technology. Leadership. Failure.'], background: 'book-titles' },
+  { id: 36, chapter: 2, chapterTitle: 'THE AXIS OF POSSIBILITY', type: 'cinematic', narration: ['A final blank book appears.'], title: 'THE BOOK OF YOUR NEXT MOVE', background: 'blank-book', interactive: true },
+  { id: 37, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['The universe begins losing color.'], background: 'desaturate' },
+  { id: 38, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['NULL. Embodiment of stagnation. Fear. Apathy. Giving up. Refusing to learn.'], background: 'null-intro' },
+  { id: 39, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['Dreams begin disappearing.'], background: 'dreams-fade' },
+  { id: 40, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['The celestial library loses books.'], background: 'library-drain' },
+  { id: 41, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ["Clutchy enters NULL's realm."], background: 'null-realm' },
+  { id: 42, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['Infinite abandoned dreams surround him.'], background: 'abandoned-dreams' },
+  { id: 43, chapter: 3, chapterTitle: 'NULL', type: 'dialogue', dialogue: [{ speaker: 'NULL', text: 'Why rebuild what has already fallen?', side: 'left' }], background: 'null-confront' },
+  { id: 44, chapter: 3, chapterTitle: 'NULL', type: 'dialogue', dialogue: [{ speaker: 'CLUTCHY', text: 'Because it fell.', side: 'right' }], background: 'null-confront' },
+  { id: 45, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['Clutchy activates the Rebirth Sigil.'], background: 'sigil-activate' },
+  { id: 46, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['Broken objects begin rebuilding.'], background: 'rebuild-start' },
+  { id: 47, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['The realm starts transforming.'], background: 'realm-transform' },
+  { id: 48, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['NULL grows enormous.'], background: 'null-giant' },
+  { id: 49, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['Clutchy appears tiny against the cosmic entity.'], background: 'scale-contrast' },
+  { id: 50, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['He raises the Clutchblade.'], background: 'blade-raised' },
+  { id: 51, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['The blade cuts through the concept of FINALITY.'], background: 'cut-finality' },
+  { id: 52, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['The word FINALITY fractures into thousands of possibilities.'], background: 'fracture' },
+  { id: 53, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['Galaxies emerge.'], background: 'galaxies-birth' },
+  { id: 54, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['The celestial realm is restored.'], background: 'realm-restored' },
+  { id: 55, chapter: 3, chapterTitle: 'NULL', type: 'narration', narration: ['A clutch is not the moment when everything goes right.'], background: 'philosophy' },
+  { id: 56, chapter: 3, chapterTitle: 'NULL', type: 'narration', narration: ['It is the moment when everything goes wrong…'], background: 'philosophy' },
+  { id: 57, chapter: 3, chapterTitle: 'NULL', type: 'focus', narration: [''], background: 'eyes-final' },
+  { id: 58, chapter: 3, chapterTitle: 'NULL', type: 'narration', narration: ['…and you still make your move.'], background: 'philosophy' },
+  { id: 59, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['Clutchy returns to the mortal world. Everything appears normal.'], background: 'return-mortal' },
+  { id: 60, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: ['He looks at the unfinished work around him. He picks up a pen. Opens a blank page.'], background: 'desk-return' },
+  { id: 61, chapter: 3, chapterTitle: 'NULL', type: 'title', title: 'THE NEXT MOVE', background: 'final-write' },
+  { id: 62, chapter: 3, chapterTitle: 'NULL', type: 'cinematic', narration: [''], background: 'fade-black' },
+];
+
+const chapters = [
+  { id: 1, title: 'THE BOY WHO REFUSED THE END', pages: [1, 25], summary: 'From ordinary boy to the God of Clutchism.' },
+  { id: 2, title: 'THE AXIS OF POSSIBILITY', pages: [26, 36], summary: 'The celestial realm and the Library of Possibilities.' },
+  { id: 3, title: 'NULL', pages: [37, 62], summary: 'Confrontation with stagnation and the rebirth of possibility.' },
+];
+
+const loreEntries = [
+  { id: 'clutchy', title: 'CLUTCHY', category: 'Deity', description: 'God of Clutchism. The one who rebuilds.', details: ['Once an ordinary human who refused the finality of failure.', 'Embodies the philosophy that every collapse contains the seed of the next ascent.', 'Wields the Clutchblade and bears the Rebirth Sigil.', 'Domain: Possibility itself.'] },
+  { id: 'axis', title: 'THE AXIS OF POSSIBILITY', category: 'Realm', description: 'The celestial realm connecting countless possible futures.', details: ['A nexus where paths of mastery intersect.', 'Home to floating temples, cosmic rivers, and the Library of Possibilities.', 'Governed by divine principles rather than singular gods of old.'] },
+  { id: 'sigil', title: 'THE REBIRTH SIGIL', category: 'Symbol', description: 'Symbol of rebuilding. BREAK → LEARN → REBUILD → ASCEND.', details: ['A broken circular form surrounding a small eternal flame with geometric divisions.', 'Appears when a being chooses to rise after collapse.', 'Activates the conversion of failure into new possibility.'] },
+  { id: 'clutchblade', title: 'THE CLUTCHBLADE', category: 'Artifact', description: 'Weapon of decisive action. Ultimate ability: LAST MOVE.', details: ['Sleek dark metallic sword with geometric guard and gold inscriptions.', 'Converts failure into possibility.', 'Resonates with the will of its wielder in moments of absolute necessity.'] },
+  { id: 'null', title: 'NULL', category: 'Entity', description: 'Embodiment of stagnation, fear, apathy, and surrender.', details: ['Not a monster of flesh, but a conceptual force that drains color and possibility from existence.', 'Feeds on abandoned dreams and unfinished paths.', 'Defeated not by strength alone, but by the refusal to accept finality.'] },
+  { id: 'library', title: 'THE LIBRARY OF POSSIBILITIES', category: 'Location', description: 'Repository of human knowledge and potential paths.', details: ['Infinite volumes representing every domain of mastery and every form of failure.', 'Books appear and vanish according to the choices of those who walk the Axis.'] },
+  { id: 'next-move', title: 'THE BOOK OF YOUR NEXT MOVE', category: 'Artifact', description: 'A book whose pages have never been written.', details: ['Appears only to those who have refused the end.', 'Its contents are written by the reader through action, not ink.', 'The ultimate invitation to create rather than consume.'] },
+];
+
+const fiveLaws = [
+  { id: 1, roman: 'I', title: 'CREATE', short: 'Create value.', explanation: 'The first law is the refusal of emptiness. To create is to inject possibility into a world that defaults to stagnation. Every act of creation is a small rebellion against NULL.' },
+  { id: 2, roman: 'II', title: 'LEARN', short: 'Every defeat contains information.', explanation: 'Failure is not a verdict. It is data. Those who extract the lesson from collapse accelerate. Those who refuse to look remain broken.' },
+  { id: 3, roman: 'III', title: 'ADAPT', short: 'A rigid mind breaks.', explanation: 'The world shifts. Paths close. New ones open. The one who clings to a single form is shattered by change. Flexibility is the structure that survives.' },
+  { id: 4, roman: 'IV', title: 'BUILD', short: 'Dreams require action.', explanation: "Vision without execution is merely another abandoned dream in NULL's collection. Building is the conversion of possibility into reality through deliberate force." },
+  { id: 5, roman: 'V', title: 'REBUILD', short: 'Failure is not final.', explanation: 'The core of Clutchism. When everything falls, something always remains. The next move is always available. The Rebirth Sigil burns for those who refuse to end.' },
+];
+
+// ========== COMPONENTS ==========
+function RebirthSigil({ size = 80, className = '', animated = false, onClick, glowing = false }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100"
+      className={`rebirth-sigil ${animated ? 'animated' : ''} ${glowing ? 'glowing' : ''} ${className}`}
+      onClick={onClick} role={onClick ? 'button' : undefined}
+      style={{ cursor: onClick ? 'pointer' : 'default' }}>
+      <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="60 20 40 15 50 25" className="sigil-ring" />
+      <line x1="50" y1="12" x2="50" y2="35" stroke="currentColor" strokeWidth="1.2" />
+      <line x1="50" y1="65" x2="50" y2="88" stroke="currentColor" strokeWidth="1.2" />
+      <line x1="12" y1="50" x2="35" y2="50" stroke="currentColor" strokeWidth="1.2" />
+      <line x1="65" y1="50" x2="88" y2="50" stroke="currentColor" strokeWidth="1.2" />
+      <line x1="22" y1="22" x2="35" y2="35" stroke="currentColor" strokeWidth="0.8" opacity="0.7" />
+      <line x1="78" y1="22" x2="65" y2="35" stroke="currentColor" strokeWidth="0.8" opacity="0.7" />
+      <line x1="22" y1="78" x2="35" y2="65" stroke="currentColor" strokeWidth="0.8" opacity="0.7" />
+      <line x1="78" y1="78" x2="65" y2="65" stroke="currentColor" strokeWidth="0.8" opacity="0.7" />
+      <g className="sigil-flame">
+        <path d="M50 62 C46 52 42 45 50 32 C58 45 54 52 50 62 Z" fill="url(#flameGrad)" />
+        <path d="M50 58 C48 52 47 48 50 40 C53 48 52 52 50 58 Z" fill="#f5e6c8" opacity="0.9" />
+      </g>
+      <circle cx="50" cy="50" r="4" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.8" />
+      <defs>
+        <linearGradient id="flameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stopColor="#c9a227" /><stop offset="50%" stopColor="#e8d48b" /><stop offset="100%" stopColor="#f5e6c8" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
+function Landing({ onEnter }) {
+  const [phase, setPhase] = useState(0);
+  useEffect(() => {
+    const t = [800,2200,3800,5400,7000,8200].map((ms,i) => setTimeout(() => setPhase(i+1), ms));
+    return () => t.forEach(clearTimeout);
+  }, []);
+  return (
+    <div className="landing">
+      <div className="atmosphere" style={{ opacity: phase >= 1 ? 0.6 : 0, transition: 'opacity 2s' }} />
+      <div className="landing-content">
+        <div style={{ marginBottom: '2.5rem', opacity: phase >= 1 ? 1 : 0, transform: phase >= 1 ? 'scale(1)' : 'scale(0.7)', transition: 'opacity 2s ease, transform 2s cubic-bezier(0.22,1,0.36,1)' }}>
+          <RebirthSigil size={100} animated glowing={phase >= 1} />
+        </div>
+        <p className={`landing-text ${phase >= 2 ? 'visible' : ''}`}>EVERYTHING FALLS.</p>
+        <p className={`landing-text ${phase >= 3 ? 'visible' : ''}`} style={{ marginTop: '0.8rem' }}>SOMETHING ALWAYS REMAINS.</p>
+        <p className={`landing-text ${phase >= 4 ? 'visible' : ''}`} style={{ marginTop: '0.8rem' }}>THE NEXT MOVE.</p>
+        <h1 className={`landing-title ${phase >= 5 ? 'visible' : ''}`}>THE CLUTCHISM</h1>
+        <p className={`landing-subtitle ${phase >= 6 ? 'visible' : ''}`}>THE GOD WHO REBUILDS</p>
+        <button className={`enter-btn ${phase >= 6 ? 'visible' : ''}`} onClick={onEnter}>ENTER THE MYTH</button>
+      </div>
+    </div>
+  );
+}
+
+function MangaPageView({ page, onSigilClick, onBookClick, onBladeLongPress }) {
+  const ref = useRef(null);
+  const [inView, setInView] = useState(false);
+  const [bladePress, setBladePress] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { threshold: 0.25 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  const bgClass = `bg-${page.background || 'void'}`;
+  const showSigil = ['sigil-glow','sigil-behind','sigil-activate','manuscript-text','ascension'].includes(page.background||'');
+  const showBlade = ['blade-appear','blade-raised','cut-finality'].includes(page.background||'');
+  const showCharacter = ['human-room-intro','cluttered-room','transformation','ascension','celestial-city','return-mortal','desk-return'].includes(page.background||'');
+  const showBook = page.background === 'blank-book' || page.id === 36;
+  return (
+    <article ref={ref} className={`manga-page ${bgClass} ${inView ? 'in-view' : ''}`} id={`page-${page.id}`}>
+      <div className="atmosphere" />
+      <span className="page-number">P. {String(page.id).padStart(2,'0')}</span>
+      <div className="chapter-label">CH. {String(page.chapter).padStart(2,'0')} — {page.chapterTitle}</div>
+      {showSigil && <div style={{marginBottom:'1.5rem'}}><RebirthSigil size={page.id===25||page.id===45?110:72} animated={inView} glowing={inView} onClick={onSigilClick} /></div>}
+      {showCharacter && <div className="visual-panel tall" style={{marginBottom:'1.5rem'}}><div className="character-silhouette"><div className="character-coat" /></div></div>}
+      {showBlade && (
+        <div className="visual-panel focus" style={{marginBottom:'1.5rem',cursor:'pointer'}}
+          onPointerDown={() => {
+            setBladePress(true);
+            const t = setTimeout(() => { onBladeLongPress?.(); setBladePress(false); }, 800);
+            const up = () => { clearTimeout(t); setBladePress(false); window.removeEventListener('pointerup', up); };
+            window.addEventListener('pointerup', up);
+          }}>
+          <div className="clutchblade" style={{ filter: bladePress ? 'drop-shadow(0 0 12px rgba(201,162,39,0.7))' : undefined, transition: 'filter 0.3s' }} />
+        </div>
+      )}
+      {showBook && (
+        <div className="visual-panel" style={{marginBottom:'1.5rem',cursor:'pointer',maxWidth:280}} onClick={onBookClick}>
+          <div style={{width:'70%',height:'80%',border:'1px solid rgba(201,162,39,0.35)',background:'linear-gradient(180deg,#1a1510,#0e0c0a)',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'var(--font-display)',fontSize:'0.55rem',letterSpacing:'0.15em',color:'var(--gold-dim)',textAlign:'center',padding:'0.5rem'}}>
+            THE BOOK OF<br/>YOUR NEXT MOVE
+          </div>
+        </div>
+      )}
+      {page.type === 'title' && (<><h2 className="page-title">{page.title}</h2>{page.subtitle && <p className="page-subtitle">{page.subtitle}</p>}</>)}
+      {page.narration && page.narration[0] && (
+        <div className="narration-box">{page.narration.map((line,i) => <p key={i} style={{marginBottom: i < page.narration.length-1 ? '0.75rem' : 0}}>{line}</p>)}</div>
+      )}
+      {page.dialogue?.map((d,i) => (
+        <div key={i} className={`dialogue-block ${d.side||'left'}`}>
+          <div className="speaker">{d.speaker}</div>
+          <div className="speech-bubble">{d.text}</div>
+        </div>
+      ))}
+      {!showSigil && !showCharacter && !showBlade && !showBook && page.type === 'cinematic' && (
+        <div className="visual-panel" style={{opacity:0.7}}><div style={{width:'60%',height:'2px',background:'linear-gradient(90deg,transparent,var(--gold-dim),transparent)'}} /></div>
+      )}
+    </article>
+  );
+}
+
+function App() {
+  const [entered, setEntered] = useState(false);
+  const [view, setView] = useState('reader');
+  const [navVisible, setNavVisible] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [activeLaw, setActiveLaw] = useState(null);
+  const [openLore, setOpenLore] = useState(null);
+  const [soundOn, setSoundOn] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [secretToast, setSecretToast] = useState(null);
+  const sigilClicks = useRef(0);
+  const hideNavTimer = useRef(null);
+
+  const showNav = useCallback(() => {
+    setNavVisible(true);
+    if (hideNavTimer.current) clearTimeout(hideNavTimer.current);
+    hideNavTimer.current = setTimeout(() => setNavVisible(false), 3500);
+  }, []);
+
+  useEffect(() => {
+    if (!entered) return;
+    const onMove = () => showNav();
+    const onScroll = () => {
+      showNav();
+      if (view === 'reader') {
+        const st = window.scrollY;
+        const dh = document.documentElement.scrollHeight - window.innerHeight;
+        setProgress(dh > 0 ? (st / dh) * 100 : 0);
+      }
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('touchstart', onMove);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    showNav();
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('touchstart', onMove);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [entered, view, showNav]);
+
+  useEffect(() => {
+    if (reducedMotion) document.body.classList.add('reduced-motion');
+    else document.body.classList.remove('reduced-motion');
+  }, [reducedMotion]);
+
+  const showSecret = (msg) => { setSecretToast(msg); setTimeout(() => setSecretToast(null), 4500); };
+  const handleSigilClick = () => {
+    sigilClicks.current += 1;
+    if (sigilClicks.current >= 5) { sigilClicks.current = 0; showSecret('SECRET LAW UNLOCKED — “Never confuse a pause with an ending.”'); }
+  };
+  const handleBookClick = () => showSecret('The pages begin to fill themselves with your next move…');
+  const handleBladeLongPress = () => showSecret('LAST MOVE — The Clutchblade converts failure into possibility.');
+  const goToChapter = (start) => {
+    setView('reader');
+    setTimeout(() => document.getElementById(`page-${start}`)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' }), 100);
+  };
+
+  if (!entered) return <Landing onEnter={() => setEntered(true)} />;
+
+  return (
+    <div className="app-shell">
+      {view === 'reader' && <div className="progress-bar" style={{ width: `${progress}%` }} />}
+      <nav className={`main-nav ${navVisible ? 'visible' : ''}`}>
+        <button className="nav-logo" onClick={() => { setView('reader'); window.scrollTo(0,0); }}>
+          <RebirthSigil size={22} /><span>CLUTCHISM</span>
+        </button>
+        <div className="nav-links">
+          {[['reader','THE MYTH'],['chapters','CHAPTERS'],['codex','CODEX'],['laws','THE FIVE LAWS'],['settings','SETTINGS']].map(([v,l]) => (
+            <button key={v} className={`nav-link ${view===v?'active':''}`} onClick={() => setView(v)}>{l}</button>
+          ))}
+        </div>
+      </nav>
+
+      {view === 'reader' && (
+        <div className="manga-reader">
+          {mangaPages.map(p => <MangaPageView key={p.id} page={p} onSigilClick={handleSigilClick} onBookClick={handleBookClick} onBladeLongPress={handleBladeLongPress} />)}
+          <div className="manga-page in-view" style={{ minHeight: '40vh', textAlign: 'center' }}>
+            <RebirthSigil size={64} animated glowing />
+            <p className="narration-box" style={{ marginTop: '2rem', color: 'var(--gold)' }}>THERE IS ALWAYS ANOTHER MOVE.</p>
+            <p className="muted" style={{ marginTop: '1.5rem', fontSize: '0.85rem' }}>Volume I complete. The mythology continues.</p>
+            <button className="enter-btn visible" style={{ marginTop: '2rem', opacity: 1, transform: 'none' }} onClick={() => setView('laws')}>DISCOVER THE FIVE LAWS</button>
+          </div>
+        </div>
+      )}
+
+      {view === 'chapters' && (
+        <section className="section-page">
+          <h2 className="section-title">CHAPTERS</h2>
+          <p className="section-desc">Select a chapter to continue the myth.</p>
+          <div className="chapter-cards">
+            {chapters.map(ch => (
+              <div key={ch.id} className="chapter-card" onClick={() => goToChapter(ch.pages[0])}>
+                <div className="chapter-num">CHAPTER {String(ch.id).padStart(2,'0')}</div>
+                <div className="chapter-name">{ch.title}</div>
+                <div className="chapter-summary">{ch.summary}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {view === 'codex' && (
+        <section className="section-page">
+          <h2 className="section-title">CODEX OF CLUTCHISM</h2>
+          <p className="section-desc">The living encyclopedia of the myth.</p>
+          <div className="codex-list">
+            {loreEntries.map(e => (
+              <div key={e.id} className={`codex-entry ${openLore===e.id?'open':''}`}>
+                <button className="codex-header" onClick={() => setOpenLore(openLore===e.id?null:e.id)}>
+                  <span className="codex-header-title">{e.title}</span>
+                  <span className="codex-category">{e.category}</span>
+                </button>
+                <div className="codex-body">
+                  <p className="codex-desc">{e.description}</p>
+                  <ul className="codex-details">{e.details.map((d,i)=><li key={i}>{d}</li>)}</ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {view === 'laws' && (
+        <section className="section-page">
+          <h2 className="section-title">THE FIVE LAWS</h2>
+          <p className="section-desc">The axioms of Clutchism. Create. Learn. Adapt. Build. Rebuild.</p>
+          <div className="laws-grid">
+            {fiveLaws.map(law => (
+              <div key={law.id} className={`law-card ${activeLaw===law.id?'active':''}`} onClick={() => setActiveLaw(activeLaw===law.id?null:law.id)}>
+                <div className="law-roman">{law.roman}</div>
+                <div className="law-title">{law.title}</div>
+                <div className="law-short">{law.short}</div>
+                <div className="law-explanation">{law.explanation}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {view === 'settings' && (
+        <section className="section-page">
+          <h2 className="section-title">SETTINGS</h2>
+          <p className="section-desc">Shape the experience.</p>
+          <div className="settings-group">
+            <span className="settings-label">AUDIO</span>
+            <div className="toggle-row">
+              <span className="toggle-label">Ambient sound</span>
+              <button className={`toggle-btn ${soundOn?'on':''}`} onClick={() => setSoundOn(!soundOn)} />
+            </div>
+          </div>
+          <div className="settings-group">
+            <span className="settings-label">MOTION</span>
+            <div className="toggle-row">
+              <span className="toggle-label">Reduced motion</span>
+              <button className={`toggle-btn ${reducedMotion?'on':''}`} onClick={() => setReducedMotion(!reducedMotion)} />
+            </div>
+          </div>
+          <div className="settings-group" style={{marginTop:'3rem'}}>
+            <span className="settings-label">ABOUT</span>
+            <p className="section-desc" style={{textAlign:'left',marginTop:'0.5rem'}}>
+              THE CLUTCHISM — Volume I: The God Who Rebuilds.<br/>An interactive mythology.<br/><br/>CREATE. LEARN. ADAPT. BUILD. REBUILD.
+            </p>
+          </div>
+        </section>
+      )}
+
+      <nav className="mobile-nav">
+        {[['reader','Myth'],['chapters','Ch.'],['codex','Codex'],['laws','Laws'],['settings','Set']].map(([v,l]) => (
+          <button key={v} className={`mobile-nav-btn ${view===v?'active':''}`} onClick={() => setView(v)}>{l}</button>
+        ))}
+      </nav>
+      <div className={`secret-toast ${secretToast?'show':''}`}>{secretToast}</div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
